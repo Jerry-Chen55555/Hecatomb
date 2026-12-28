@@ -147,6 +147,7 @@ MonoBehaviour:
   DamageChannel: {fileID: 11400000, guid: 61ed7ca9efce4f2bbfcff194733a4a6d, type: 2}
   PlayerHitChannel: {fileID: 0}
   DeathChannel: {fileID: 11400000, guid: a6540d4b1df74390939745b4fd720f3a, type: 2}
+  scoreHandler: {fileID: 0}
 --- !u!212 &7963287954812073076
 SpriteRenderer:
   serializedVersion: 2
@@ -194,7 +195,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e8bd13d47c00048f79d048d473122e9e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -297,7 +298,7 @@ MonoBehaviour:
   RetreatSpeed: 2
   RetreatDuration: 0.7
   ChargeSpeed: 15
-  ChargeDuration: 0.5
+  ChargeDuration: 0.7
   ChargeAcceleration: 150
   ChargeHitbox: {fileID: 753941885}
   Health: 200

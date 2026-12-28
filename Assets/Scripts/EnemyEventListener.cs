@@ -77,7 +77,6 @@ public sealed class EnemyEventListener : MonoBehaviour
         if (fade == null) fade = gameObject.AddComponent<EnemyDeathFade>();
         if (fade is IEnemyDeath death) death.Die();
 
-        print(scoreHandler);
         scoreHandler.ChangeScore(7);
     }
 }

@@ -52,6 +52,7 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
     private MeshFilter _chargePathMeshFilter;
     private Material _chargePathMaterial;
     private SpriteRenderer[] _sprites;
+    private GameObject indicatorObject;
 
     void Start()
     {
@@ -152,12 +153,12 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
                 break;
         }
 
-        UpdateChargePathIndicator(direction);
+        // UpdateChargePathIndicator(direction);
     }
 
     void CreateChargePathIndicator()
     {
-        GameObject indicatorObject = new GameObject("Charge Path Indicator");
+        indicatorObject = new GameObject("Charge Path Indicator");
         indicatorObject.transform.SetParent(transform, false);
 
         _chargePathMeshFilter = indicatorObject.AddComponent<MeshFilter>();
@@ -174,11 +175,8 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
         }
 
         Color color = new Color(1f, 0.25f, 0.15f, ChargePathAlpha);
-        indicatorRenderer.sortingOrder = 5;
-        if (_chargePathMaterial != null)
-        {
-            _chargePathMaterial.color = color;
-        }
+        indicatorRenderer.sortingOrder = 0;
+        _chargePathMaterial.color = color;
     }
 
     void UpdateChargePathIndicator(Vector2 directionToPlayer)
@@ -257,6 +255,7 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
         EnemyVisualEffects.FlashOnHit(gameObject);
         if (Health == 0)
         {
+
             if (EnemyDiedChannel != null) EnemyDiedChannel.Raise(gameObject);
         }
     }
