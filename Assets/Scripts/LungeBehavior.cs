@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
@@ -52,7 +53,6 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
     private MeshFilter _chargePathMeshFilter;
     private Material _chargePathMaterial;
     private SpriteRenderer[] _sprites;
-    private GameObject indicatorObject;
 
     void Start()
     {
@@ -62,7 +62,7 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
         _lungerRb = GetComponent<Rigidbody2D>();
         _sprites = GetComponentsInChildren<SpriteRenderer>();
         _player = GameObject.Find("Player");
-        CreateChargePathIndicator();
+        
         DetectHit.IgnoreEnemyCollisions(gameObject);
 
         ChargeHitbox.enabled = false;
@@ -97,20 +97,22 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
 
                 if (distance <= AggroRange)
                 {
+                    _chargeDirection = direction;
                     _currentState = LungeState.Retreat;
                     _stateTimer = RetreatDuration;
                     EnemyVisualEffects.FlashAggression(gameObject);
+                    
                 }
                 break;
 
             case LungeState.Retreat:
-                MoveSmoothly(-direction * RetreatSpeed, Acceleration);
-                FaceDirection(direction);
+                MoveSmoothly(-_chargeDirection * RetreatSpeed, Acceleration);
+                
                 _stateTimer -= Time.fixedDeltaTime;
 
+                
                 if (_stateTimer <= 0)
                 {
-                    _chargeDirection = direction;
                     _chargeStartPosition = _lungerRb.position;
                     _hasDamagedPlayerThisCharge = false;
                     _currentState = LungeState.Charge;
@@ -121,7 +123,6 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
 
             case LungeState.Charge:
                 MoveSmoothly(_chargeDirection * ChargeSpeed, ChargeAcceleration);
-                FaceDirection(_chargeDirection);
                 _stateTimer -= Time.fixedDeltaTime;
 
                 if (_stateTimer <= 0)
@@ -152,84 +153,6 @@ public class LungeBehavior : MonoBehaviour, IDamageable, IEnemyPlayerHit
                 }
                 break;
         }
-
-        // UpdateChargePathIndicator(direction);
-    }
-
-    void CreateChargePathIndicator()
-    {
-        indicatorObject = new GameObject("Charge Path Indicator");
-        indicatorObject.transform.SetParent(transform, false);
-
-        _chargePathMeshFilter = indicatorObject.AddComponent<MeshFilter>();
-        _chargePathMesh = new Mesh { name = "Charge Path Area" };
-        _chargePathMesh.vertices = new Vector3[4];
-        _chargePathMesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
-        _chargePathMeshFilter.sharedMesh = _chargePathMesh;
-        MeshRenderer indicatorRenderer = indicatorObject.AddComponent<MeshRenderer>();
-        Shader shader = Shader.Find("Sprites/Default");
-        if (shader != null)
-        {
-            _chargePathMaterial = new Material(shader);
-            indicatorRenderer.material = _chargePathMaterial;
-        }
-
-        Color color = new Color(1f, 0.25f, 0.15f, ChargePathAlpha);
-        indicatorRenderer.sortingOrder = 0;
-        _chargePathMaterial.color = color;
-    }
-
-    void UpdateChargePathIndicator(Vector2 directionToPlayer)
-    {
-        Vector2 pathOrigin;
-        Vector2 pathDirection;
-
-        if (_currentState == LungeState.Retreat)
-        {
-            pathOrigin = _lungerRb.position;
-            pathDirection = directionToPlayer;
-        }
-        else if (_currentState == LungeState.Charge)
-        {
-            pathOrigin = _chargeStartPosition;
-            pathDirection = _chargeDirection;
-        }
-        else
-        {
-            _chargePathMeshFilter.gameObject.SetActive(false);
-            return;
-        }
-
-        if (pathDirection.sqrMagnitude < 0.0001f)
-        {
-            _chargePathMeshFilter.gameObject.SetActive(false);
-            return;
-        }
-
-        pathDirection.Normalize();
-        Vector2 side = new Vector2(-pathDirection.y, pathDirection.x) * (ChargePathWidth * 0.5f);
-        Vector2 end = pathOrigin + pathDirection * (ChargeSpeed * ChargeDuration);
-        float z = transform.position.z;
-
-        _chargePathMeshFilter.gameObject.SetActive(true);
-        _chargePathMesh.vertices = new Vector3[]
-        {
-            transform.InverseTransformPoint(new Vector3(pathOrigin.x - side.x, pathOrigin.y - side.y, z)),
-            transform.InverseTransformPoint(new Vector3(pathOrigin.x + side.x, pathOrigin.y + side.y, z)),
-            transform.InverseTransformPoint(new Vector3(end.x + side.x, end.y + side.y, z)),
-            transform.InverseTransformPoint(new Vector3(end.x - side.x, end.y - side.y, z))
-        };
-        _chargePathMesh.RecalculateBounds();
-    }
-
-    void OnDestroy()
-    {
-        if (_chargePathMaterial != null)
-        {
-            Destroy(_chargePathMaterial);
-        }
-        if (_chargePathMesh != null)
-            Destroy(_chargePathMesh);
     }
 
     public bool TryRegisterPlayerHit()

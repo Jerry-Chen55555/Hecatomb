@@ -298,14 +298,14 @@ MonoBehaviour:
   RetreatSpeed: 2
   RetreatDuration: 0.7
   ChargeSpeed: 15
-  ChargeDuration: 0.7
+  ChargeDuration: 0.5
   ChargeAcceleration: 150
   ChargeHitbox: {fileID: 753941885}
   Health: 200
   EnemyDamagedChannel: {fileID: 11400000, guid: 61ed7ca9efce4f2bbfcff194733a4a6d, type: 2}
   EnemyDamageRequestChannel: {fileID: 11400000, guid: 95ccb7fce23d43c889da7e726869295b, type: 2}
   EnemyDiedChannel: {fileID: 11400000, guid: a6540d4b1df74390939745b4fd720f3a, type: 2}
-  PlayerHitChannel: {fileID: 0}
+  PlayerHitChannel: {fileID: 11400000, guid: bcd57692c85b4950a3d1e4e42307ee3a, type: 2}
   ChargePathWidth: 1
   ChargePathAlpha: 0.3
   ChargePathLineWidth: 0.045
@@ -314,3 +314,4 @@ MonoBehaviour:
   TurnSmoothTime: 0.25
   MaxTurnSpeed: 360
   TurnTolerance: 3
+  indicatorObject: {fileID: 0}
