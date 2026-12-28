@@ -6,6 +6,12 @@ public sealed class EnemyEventListener : MonoBehaviour
     public EnemyEventChannel DamageChannel;
     public EnemyEventChannel PlayerHitChannel;
     public EnemyEventChannel DeathChannel;
+    public ScoreHandler scoreHandler;
+
+    public void Awake()
+    {
+        scoreHandler = FindFirstObjectByType<ScoreHandler>();
+    }
 
     public void Configure(EnemyEventChannel damage, EnemyEventChannel playerHit, EnemyEventChannel death)
     {
@@ -70,5 +76,8 @@ public sealed class EnemyEventListener : MonoBehaviour
         EnemyDeathFade fade = GetComponent<EnemyDeathFade>();
         if (fade == null) fade = gameObject.AddComponent<EnemyDeathFade>();
         if (fade is IEnemyDeath death) death.Die();
+
+        print(scoreHandler);
+        scoreHandler.ChangeScore(7);
     }
 }
