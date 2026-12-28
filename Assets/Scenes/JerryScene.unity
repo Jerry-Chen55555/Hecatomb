@@ -2440,6 +2440,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreHandler
   scoreText: {fileID: 1229108519}
+  flashColor: {r: 0, g: 1, b: 0.8148148, a: 0}
 --- !u!1 &1280526700
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,11 +15,7 @@ public class WaveSystem : MonoBehaviour
     {
         for (int i = 0; i < waves.Count; i++)
         {
-            if (waveCounter != null)
-                waveCounter.text = $"Wave {i + 1}";
-
-            if (waves[i] == null)
-                continue;
+            waveCounter.text = $"Wave {i + 1}";
 
             yield return StartCoroutine(SpawnWave(waves[i]));
             while (transform.childCount > 0)
@@ -29,12 +25,10 @@ public class WaveSystem : MonoBehaviour
                 yield return new WaitForSeconds(timeBetweenWaves);
         }
 
-        if (waveCounter != null)
-            waveCounter.text = $"Wave {waves.Count} Complete";
+        waveCounter.text = $"Wave {waves.Count} Complete";
 
         PlayerController player = FindFirstObjectByType<PlayerController>();
-        if (player != null)
-            player.WinGame();
+        player.WinGame();
     }
 
     private IEnumerator SpawnWave(WaveData wave)
