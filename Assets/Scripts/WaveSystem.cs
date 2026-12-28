@@ -9,6 +9,7 @@ public class WaveSystem : MonoBehaviour
     public TMP_Text waveCounter;
     public float timeBetweenWaves = 2f;
     public Vector2 spawnArea = new Vector2(8f, 4f);
+    public GameObject Player;
 
     private IEnumerator Start()
     {
@@ -51,8 +52,7 @@ public class WaveSystem : MonoBehaviour
                 Vector2 offset = new Vector2(
                     Random.Range(-spawnArea.x, spawnArea.x),
                     Random.Range(-spawnArea.y, spawnArea.y));
-                Instantiate(subwave.enemyPrefab, transform.position + (Vector3)offset,
-                    Quaternion.identity, transform);
+                Instantiate(subwave.enemyPrefab, Player.transform.position + transform.position + (Vector3)offset, Quaternion.identity, transform);
 
                 if (i < subwave.enemyCount - 1 && subwave.spawnInterval > 0f)
                     yield return new WaitForSeconds(subwave.spawnInterval);

@@ -194,7 +194,7 @@ MonoBehaviour:
   AimTime: 0.6
   AimLockTime: 0.15
   FireRange: 14
-  MoveSpeed: 3
+  MoveSpeed: 5
   Acceleration: 8
   PreferredDistance: 7
   DistanceTolerance: 1.5

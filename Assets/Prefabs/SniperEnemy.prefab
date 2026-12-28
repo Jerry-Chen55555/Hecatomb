@@ -156,10 +156,10 @@ MonoBehaviour:
   Acceleration: 6
   TurnSpeed: 360
   FacePlayer: 1
-  Damage: 60
+  Damage: 30
   FireRange: 20
   AcquireTime: 0.8
-  ChargeTime: 3
+  ChargeTime: 2.5
   RedHoldTime: 0.15
   YellowFlashTime: 0.2
   FireFlashTime: 0.12

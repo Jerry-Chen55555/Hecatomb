@@ -3482,6 +3482,7 @@ MonoBehaviour:
   waveCounter: {fileID: 609765337}
   timeBetweenWaves: 2
   spawnArea: {x: 8, y: 4}
+  Player: {fileID: 1909698748}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
